@@ -4,13 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Arete Client Portal</title>
 <link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500&display=swap">
 <style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/outfit-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/outfit-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Outfit;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format("woff2")}
+
 /* VOICE: a private client statement from a Mayfair house: quiet, exact, warm.
    IDEA: the owner's week, set like an engraved statement under the Arete burgundy.
    PICTURE: the statement band: property name and this week's figures in large serif numerals on sand rules.
@@ -182,7 +189,7 @@ footer{margin-top:clamp(48px,6vw,80px);background:var(--bur);color:var(--sand)}
 footer .wrap{padding-block:26px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:13px}
 </style>
 
-<footer><div class="wrap"><span>Arete &amp; Co, Office 3, 51 South Audley Street, Mayfair, London</span><span>Figures come from Rex, Rightmove Plus and Zoopla, updated every Friday.</span></div></footer>
+<footer><div class="wrap"><span>Arete &amp; Co, Office 3, 51 South Audley Street, Mayfair, London</span><span>Figures come from Rex, Rightmove Plus and Zoopla, updated every Friday.</span><span style="flex-basis:100%;opacity:.85">Arete &amp; Co is a trading name of Arete RE London Limited, registered in England and Wales, company number 17017938. Registered office: 51 South Audley Street, Mayfair, London W1K 2AA. <a href="https://www.areteandco.com/legal.html" style="color:inherit">Legal and fees</a> · <a href="https://www.areteandco.com/legal.html#privacy" style="color:inherit">Privacy</a> · <a href="https://www.areteandco.com/legal.html#complaints" style="color:inherit">Complaints</a></span></div></footer>
 
 <script>
 {
