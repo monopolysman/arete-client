@@ -1,0 +1,463 @@
+{
+ "client": {
+  "name": "Mr & Mrs Sample",
+  "email": "demo@areteandco.com"
+ },
+ "broker": {
+  "name": "Alex Evagora",
+  "title": "Founder & Principal",
+  "email": "ae@areteandco.com",
+  "phone": "+44 7703 624175"
+ },
+ "properties": [
+  {
+   "id": "S1",
+   "kind": "sale",
+   "address": "Sample residence, Mount Street",
+   "area": "Mayfair, London W1K",
+   "price": "\u00a34,250,000",
+   "beds": 3,
+   "baths": 3,
+   "sqft": 1840,
+   "launched": "2026-09-12",
+   "weeks": [
+    {
+     "w": "2026-09-18",
+     "rmS": 6120,
+     "rmD": 410,
+     "rmE": 7,
+     "zS": 3900,
+     "zD": 250,
+     "zE": 3,
+     "web": 120,
+     "view": 3,
+     "off": 0
+    },
+    {
+     "w": "2026-09-25",
+     "rmS": 5480,
+     "rmD": 362,
+     "rmE": 5,
+     "zS": 3410,
+     "zD": 221,
+     "zE": 2,
+     "web": 96,
+     "view": 4,
+     "off": 0
+    },
+    {
+     "w": "2026-10-02",
+     "rmS": 4950,
+     "rmD": 330,
+     "rmE": 4,
+     "zS": 3200,
+     "zD": 198,
+     "zE": 3,
+     "web": 88,
+     "view": 2,
+     "off": 0
+    },
+    {
+     "w": "2026-10-09",
+     "rmS": 4720,
+     "rmD": 301,
+     "rmE": 3,
+     "zS": 2980,
+     "zD": 176,
+     "zE": 1,
+     "web": 74,
+     "view": 3,
+     "off": 0
+    },
+    {
+     "w": "2026-10-16",
+     "rmS": 4410,
+     "rmD": 288,
+     "rmE": 4,
+     "zS": 2810,
+     "zD": 170,
+     "zE": 2,
+     "web": 70,
+     "view": 2,
+     "off": 0
+    },
+    {
+     "w": "2026-10-23",
+     "rmS": 4300,
+     "rmD": 279,
+     "rmE": 3,
+     "zS": 2700,
+     "zD": 162,
+     "zE": 2,
+     "web": 66,
+     "view": 3,
+     "off": 1
+    },
+    {
+     "w": "2026-10-30",
+     "rmS": 4120,
+     "rmD": 266,
+     "rmE": 2,
+     "zS": 2590,
+     "zD": 150,
+     "zE": 1,
+     "web": 61,
+     "view": 1,
+     "off": 0
+    },
+    {
+     "w": "2026-11-06",
+     "rmS": 3990,
+     "rmD": 255,
+     "rmE": 3,
+     "zS": 2520,
+     "zD": 148,
+     "zE": 2,
+     "web": 58,
+     "view": 2,
+     "off": 0
+    },
+    {
+     "w": "2026-11-13",
+     "rmS": 3870,
+     "rmD": 249,
+     "rmE": 2,
+     "zS": 2450,
+     "zD": 139,
+     "zE": 1,
+     "web": 55,
+     "view": 2,
+     "off": 0
+    },
+    {
+     "w": "2026-11-20",
+     "rmS": 5210,
+     "rmD": 352,
+     "rmE": 6,
+     "zS": 3300,
+     "zD": 206,
+     "zE": 3,
+     "web": 90,
+     "view": 4,
+     "off": 0
+    },
+    {
+     "w": "2026-11-27",
+     "rmS": 4880,
+     "rmD": 331,
+     "rmE": 5,
+     "zS": 3120,
+     "zD": 190,
+     "zE": 2,
+     "web": 84,
+     "view": 3,
+     "off": 1
+    },
+    {
+     "w": "2026-12-04",
+     "rmS": 4630,
+     "rmD": 318,
+     "rmE": 4,
+     "zS": 2990,
+     "zD": 182,
+     "zE": 3,
+     "web": 79,
+     "view": 3,
+     "off": 0
+    }
+   ],
+   "marketing": [
+    [
+     "Mailchimp: new instruction to 9,400 contacts",
+     "42% opened \u00b7 186 clicks"
+    ],
+    [
+     "Mailchimp: price review mailout",
+     "39% opened \u00b7 141 clicks"
+    ],
+    [
+     "Instagram and LinkedIn posts (4)",
+     "11,800 reach"
+    ],
+    [
+     "Matched buyers alerted by email and WhatsApp",
+     "37 buyers"
+    ],
+    [
+     "Particulars sent on request",
+     "58"
+    ]
+   ],
+   "brief": [
+    "A steady week. Portal audience held up after the price review, with 318 Rightmove detail views and seven portal enquiries, three of which became viewings.",
+    "Feedback continues to praise the light and the reception room; the second bathroom and the service charge remain the main questions. One buyer has asked for a second viewing with their architect next Tuesday.",
+    "We would keep the current price through December and focus on the two second-viewing parties before the Christmas lull."
+   ],
+   "themesPos": [
+    [
+     "Natural light",
+     14
+    ],
+    [
+     "Reception room proportions",
+     11
+    ],
+    [
+     "Location on Mount Street",
+     9
+    ],
+    [
+     "Condition and finish",
+     6
+    ]
+   ],
+   "themesNeg": [
+    [
+     "Second bathroom size",
+     7
+    ],
+    [
+     "Service charge",
+     5
+    ],
+    [
+     "No outside space",
+     4
+    ],
+    [
+     "Price relative to size",
+     3
+    ]
+   ],
+   "valueView": "Viewers who named a figure placed it between \u00a33.9m and \u00a34.2m (5 of 31 viewers).",
+   "viewings": [
+    [
+     "2026-12-03",
+     "J.M.",
+     "Hot",
+     "Second viewing requested with architect; cash buyer, no chain."
+    ],
+    [
+     "2026-12-02",
+     "R.K.",
+     "Warm",
+     "Liked the light; comparing with a Mayfair lateral flat."
+    ],
+    [
+     "2026-12-01",
+     "A.D.",
+     "Cool",
+     "Wants outside space."
+    ],
+    [
+     "2026-11-28",
+     "S.T.",
+     "Warm",
+     "Asked for the service charge history."
+    ],
+    [
+     "2026-11-26",
+     "P.L.",
+     "Out",
+     "Bought elsewhere."
+    ]
+   ],
+   "offers": [
+    [
+     "2026-11-27",
+     "\u00a33,850,000",
+     "Mortgage, AIP in place, chain-free",
+     "Declined"
+    ],
+    [
+     "2026-10-23",
+     "\u00a33,700,000",
+     "Cash",
+     "Declined"
+    ]
+   ],
+   "competition": [
+    [
+     "Upper Brook Street",
+     "\u00a34,500,000",
+     3,
+     "For sale",
+     64
+    ],
+    [
+     "Park Street",
+     "\u00a33,950,000",
+     3,
+     "Under offer",
+     41
+    ],
+    [
+     "South Audley Street",
+     "\u00a34,100,000",
+     2,
+     "For sale",
+     112
+    ],
+    [
+     "Mount Street",
+     "\u00a34,600,000",
+     3,
+     "Sold STC",
+     58
+    ]
+   ],
+   "local": "Comparable three-bedroom flats within half a mile have taken a median of 74 days to agree a sale this year.",
+   "recs": [
+    "Hold the asking price through December while the two second-viewing parties progress.",
+    "Supply the five-year service charge history in advance to the warm parties.",
+    "Add the architect's indicative plan for enlarging the second bathroom to the particulars.",
+    "Refresh the lead photograph to the reception room for the January portal relaunch."
+   ],
+   "checklist": [
+    [
+     "Instruction",
+     [
+      [
+       "Valuation and pricing advice",
+       "2026-08-28",
+       1
+      ],
+      [
+       "Terms of business signed (DocuSign)",
+       "2026-09-02",
+       1
+      ],
+      [
+       "Identity and anti-money-laundering checks (Thirdfort)",
+       "2026-09-03",
+       1
+      ],
+      [
+       "Energy Performance Certificate obtained",
+       "2026-09-05",
+       1
+      ]
+     ]
+    ],
+    [
+     "Preparing to market",
+     [
+      [
+       "Professional photography, floorplan and video (LuxVisuals)",
+       "2026-09-08",
+       1
+      ],
+      [
+       "Particulars written and approved by you",
+       "2026-09-10",
+       1
+      ],
+      [
+       "Listing set up in our CRM and buyer matching run",
+       "2026-09-11",
+       1
+      ]
+     ]
+    ],
+    [
+     "Launch",
+     [
+      [
+       "Live on Rightmove and Zoopla",
+       "2026-09-12",
+       1
+      ],
+      [
+       "Live on areteandco.com",
+       "2026-09-12",
+       1
+      ],
+      [
+       "New instruction mailout to our contacts",
+       "2026-09-12",
+       1
+      ],
+      [
+       "Matched buyers alerted by email and WhatsApp",
+       "2026-09-12",
+       1
+      ],
+      [
+       "Social media launch posts",
+       "2026-09-13",
+       1
+      ],
+      [
+       "Shared with retained buying agents (LonRes)",
+       "2026-09-15",
+       1
+      ]
+     ]
+    ],
+    [
+     "Ongoing",
+     [
+      [
+       "Weekly marketing reports sent (12)",
+       "2026-12-04",
+       1
+      ],
+      [
+       "Viewings conducted and feedback logged (31)",
+       "2026-12-03",
+       1
+      ],
+      [
+       "Offers presented to you in writing (2)",
+       "2026-11-27",
+       1
+      ],
+      [
+       "Price review discussed and agreed",
+       "2026-11-18",
+       1
+      ],
+      [
+       "Portal relaunch with refreshed photography",
+       "",
+       0,
+       "Planned for January"
+      ]
+     ]
+    ],
+    [
+     "Sale progression",
+     [
+      [
+       "Offer accepted and memorandum of sale issued",
+       "",
+       0
+      ],
+      [
+       "Solicitors instructed on both sides",
+       "",
+       0
+      ],
+      [
+       "Exchange of contracts",
+       "",
+       0
+      ],
+      [
+       "Completion",
+       "",
+       0
+      ]
+     ]
+    ]
+   ],
+   "reports": [
+    "2026-12-04",
+    "2026-11-27",
+    "2026-11-20",
+    "2026-11-13"
+   ]
+  }
+ ],
+ "sample": true
+}
