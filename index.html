@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
 <title>Arete Client Portal</title>
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,6 +37,7 @@ button,input,select{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:7.5em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);white-space:normal}.stack td:empty{display:none}}
 </style>
+<script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location=window.location.href}catch(e){}}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -315,7 +318,9 @@ function drawTrend(){
   window._ro?.disconnect(); window._ro=new ResizeObserver(draw); window._ro.observe(s); draw();
 }
 
-function showDash(data){
+let idleT;function armIdle(){clearTimeout(idleT);idleT=setTimeout(()=>document.getElementById("out")?.click(),30*60*1000);}
+["click","keydown","scroll","touchstart"].forEach(ev=>addEventListener(ev,()=>{if(DATA)armIdle();},{passive:true}));
+function showDash(data){ armIdle();
   DATA=data; cur=0;
   $("#loginView").hidden=true; $("#dash").hidden=false;
   $("#nav").innerHTML=`<span>${esc(data.client.name)}</span><button type="button" id="out">Sign out</button>`;
@@ -326,7 +331,8 @@ function showDash(data){
 const ub=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((t.length+3)%4)),c=>c.charCodeAt(0));
 async function unlock(email,pw){
   const C=crypto.subtle,enc=new TextEncoder();
-  const h=Array.from(new Uint8Array(await C.digest("SHA-256",enc.encode(email)))).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,32);
+  // Folder id depends on email AND password, so an email alone reveals nothing about who is a client.
+  const h=Array.from(new Uint8Array(await C.digest("SHA-256",enc.encode(email+"\n"+pw)))).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,32);
   const kr=await fetch(`clients/${h}/key.json`,{cache:"no-store"}); if(!kr.ok) throw new Error("nouser");
   const K=await kr.json();
   const base=await C.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]);
