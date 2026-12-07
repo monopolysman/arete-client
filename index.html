@@ -227,7 +227,7 @@ function render(){
   <section class="statement"><div class="wrap">
     <span class="tag">${rent?"To let":"For sale"} with Arete &amp; Co</span>
     <h1>${esc(P.address)}</h1>
-    <div class="meta"><span>${esc(P.area)}</span><span><b>${esc(P.price)}</b></span><span>${P.beds} bedrooms, ${P.baths} bathrooms, ${num(P.sqft)} sq ft</span><span>${dom} days on the market</span></div>
+    <div class="meta"><span>${esc(P.area)}</span><span><b>${esc(P.price)}</b></span><span>${P.beds} bedroom${P.beds>1?"s":""}, ${P.baths} bathroom${P.baths>1?"s":""}${P.sqft?", "+num(P.sqft)+" sq ft":""}</span><span>${dom} days on the market</span></div>
     ${DATA.properties.length>1?`<select id="psel" aria-label="Choose property">${DATA.properties.map((p,i)=>`<option value="${i}" ${i===cur?"selected":""}>${esc(p.address)}</option>`).join("")}</select>`:""}
     <div class="figs">
       <div><span>Portal views</span><strong>${num(views)}</strong>${C(views,lviews)}</div>
@@ -239,7 +239,7 @@ function render(){
     ${DATA.sample?'<p class="sample">Preview with sample figures</p>':""}
   </div></section>
   <nav class="secnav" aria-label="Sections"><div class="wrap">
-    <a href="#week">This week</a><a href="#marketing">Marketing</a><a href="#feedback">Feedback</a><a href="#viewings">Viewings and offers</a><a href="#market">The market</a><a href="#done">What we have done</a><a href="#reports">Reports</a>
+    <a href="#week">This week</a><a href="#marketing">Marketing</a><a href="#feedback">Feedback</a><a href="#viewings">Viewings and offers</a>${P.competition.length||P.recs.length||P.local?'<a href="#market">The market</a>':""}<a href="#done">What we have done</a><a href="#reports">Reports</a>
   </div></nav>
 
   <div class="wrap">
@@ -279,12 +279,7 @@ function render(){
     </div>
   </section>
 
-  <section class="sec" id="market"><div class="sec-h"><h2>The market around you</h2><p>${esc(P.local)}</p></div>
-    <div class="grid2">
-      <div class="scroll"><table><thead><tr><th>Nearby</th><th class="n">Price</th><th class="n">Beds</th><th>Status</th><th class="n">Days listed</th></tr></thead><tbody>${P.competition.map(([a,p,b,s,d])=>`<tr><td>${esc(a)}</td><td class="n">${esc(p)}</td><td class="n">${b}</td><td class="muted">${esc(s)}</td><td class="n">${d}</td></tr>`).join("")}</tbody></table></div>
-      <div class="panel"><h3>Our recommendations</h3><ol class="recs">${P.recs.map(r=>`<li><span>${esc(r)}</span></li>`).join("")}</ol></div>
-    </div>
-  </section>
+  ${market(P)}
 
   <section class="sec" id="done"><div class="sec-h"><h2>What we have done for you</h2><p>Every step of your ${rent?"letting":"sale"}, ticked off as we complete it.</p></div>
     ${checklist(P)}
@@ -303,12 +298,21 @@ function render(){
   drawTrend();
 }
 
+function market(P){
+  if(!P.competition.length&&!P.recs.length&&!P.local) return "";
+  const comp=P.competition.length?`<div class="scroll"><table><thead><tr><th>Nearby</th><th class="n">Price</th><th class="n">Beds</th><th>Status</th><th class="n">Days listed</th></tr></thead><tbody>${P.competition.map(([a,p,b,s,d])=>`<tr><td>${esc(a)}</td><td class="n">${esc(p)}</td><td class="n">${b}</td><td class="muted">${esc(s)}</td><td class="n">${d}</td></tr>`).join("")}</tbody></table></div>`:"";
+  const recs=P.recs.length?`<div class="panel"><h3>Our recommendations</h3><ol class="recs">${P.recs.map(r=>`<li><span>${esc(r)}</span></li>`).join("")}</ol></div>`:"";
+  return `<section class="sec" id="market"><div class="sec-h"><h2>${P.competition.length||P.local?"The market around you":"Our recommendations"}</h2><p>${esc(P.local)}</p></div>
+    <div class="grid2">${comp}${recs}</div>
+  </section>`;
+}
+
 function checklist(P){
   const items=P.checklist.flatMap(g=>g[1]),done=items.filter(x=>x[2]).length,pct=done/items.length,r=44,C=2*Math.PI*r;
   const next=items.find(x=>!x[2]);
   return `<div class="ck-top"><svg class="ring" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="${r}" fill="none" stroke="var(--tint)" stroke-width="6"/><circle cx="52" cy="52" r="${r}" fill="none" stroke="var(--bur-ink)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 52 52)"/><text x="52" y="60" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="26" fill="currentColor">${Math.round(pct*100)}%</text></svg>
     <div><b>${done} of ${items.length} steps complete</b><span class="small">${next?"Next: "+esc(next[0]):"Every step is complete."}</span></div></div>
-  <div class="tl">${P.checklist.map(([g,arr])=>`<div class="tl-g"><h3>${esc(g)}</h3>${arr.map(([t,d,ok,note])=>`<div class="step ${ok?"done":"todo"}"><span class="t">${esc(t)}</span><span class="d">${ok?dt(d):esc(note||"To come")}</span></div>`).join("")}</div>`).join("")}</div>`;
+  <div class="tl">${P.checklist.map(([g,arr])=>`<div class="tl-g"><h3>${esc(g)}</h3>${arr.map(([t,d,ok,note])=>`<div class="step ${ok?"done":"todo"}"><span class="t">${esc(t)}</span><span class="d">${ok?(d?dt(d):esc(note||"")):esc(note||"To come")}</span></div>`).join("")}</div>`).join("")}</div>`;
 }
 
 function drawTrend(){
