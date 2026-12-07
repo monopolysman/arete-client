@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://hooks.zapier.com; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Arete Client Portal</title>
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -366,12 +366,24 @@ async function unlock(email,pw){
   const dk=await C.deriveKey({name:"HKDF",hash:"SHA-256",salt:ub(D.salt),info:enc.encode("arete-portal-v1")},hk,{name:"AES-GCM",length:256},false,["decrypt"]);
   return JSON.parse(new TextDecoder().decode(await C.decrypt({name:"AES-GCM",iv:ub(D.iv)},dk,ub(D.ct))));
 }
+// Tell Arete & Co a client has signed in (one notice per client per 30 minutes per browser).
+function notifyLogin(d,em){
+  try{
+    const k="al_"+em, now=Date.now();
+    try{ const last=+localStorage.getItem(k)||0; if(now-last<18e5) return; localStorage.setItem(k,String(now)); }catch{}
+    const b=new URLSearchParams();
+    b.set("type","portal_login"); b.set("name",(d.client&&d.client.name)||em); b.set("email",em);
+    b.set("property",(d.properties||[]).map(p=>p.address).filter(Boolean).join("; "));
+    b.set("broker",(d.broker&&d.broker.name)||""); b.set("site","client.areteandco.com");
+    fetch("https://hooks.zapier.com/hooks/catch/29611551/uiifdNYJye65wx3M/",{method:"POST",mode:"no-cors",body:b,keepalive:true}).catch(()=>{});
+  }catch{}
+}
 $("#loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const em=$("#email").value.trim().toLowerCase(),pw=$("#pw").value.trim(),btn=e.target.querySelector("button[type=submit]");
   if(!em||!pw){ $("#err").textContent="Enter your email address and password to sign in."; return; }
   btn.disabled=true; btn.textContent="Signing in…"; $("#err").textContent="";
-  try{ showDash(await unlock(em,pw)); }
+  try{ const d=await unlock(em,pw); showDash(d); notifyLogin(d,em); }
   catch(x){ $("#err").textContent=x.message==="nodata"?"Your dashboard will appear after your next Friday report.":"That email address and password don't match. Check both, or ask your broker to issue new sign-in details."; }
   finally{ btn.disabled=false; btn.textContent="Sign in"; }
 });
