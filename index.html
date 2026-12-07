@@ -207,18 +207,22 @@ const dt=s=>s?new Date(s+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",
 const dshort=s=>new Date(s+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 let DATA=null,cur=0;
 
-function chg(a,b){ if(b==null) return '<span class="chg n">first week</span>';
-  if(a===b) return '<span class="chg n">unchanged</span>';
-  const p=b?Math.round((a-b)/b*100):0;
-  return `<span class="chg ${a>b?"u":"d"}">${a>b?"Up":"Down"} ${Math.abs(p)}% on last week</span>`; }
+function chg(a,b,da,db){ if(b==null) return '<span class="chg n">first week</span>';
+  const ra=a/(da||7),rb=b/(db||7),pd=(da||7)!==(db||7);
+  if(ra===rb) return '<span class="chg n">unchanged</span>';
+  if(!rb) return '<span class="chg u">Up from none</span>';
+  const p=rb?Math.round((ra-rb)/rb*100):0;
+  return `<span class="chg ${ra>rb?"u":"d"}">${ra>rb?"Up":"Down"} ${Math.abs(p)}% on ${pd?"the previous period, per day":"last week"}</span>`; }
 
 function render(){
   const P=DATA.properties[cur],W=P.weeks,t=W[W.length-1],l=W[W.length-2]||null,B=DATA.broker,first=B.name.split(" ")[0];
+  const td=t.days,ld=l?l.days:null,C=(a,b)=>chg(a,b,td,ld),opt=v=>v==null?"–":num(v);
+  P.viewings=P.viewings||[];P.offers=P.offers||[];P.reports=P.reports||[];P.marketing=P.marketing||[];P.competition=P.competition||[];P.recs=P.recs||[];P.themesPos=P.themesPos||[];P.themesNeg=P.themesNeg||[];
   const dom=Math.round((new Date(t.w)-new Date(P.launched))/864e5);
   const tot=k=>W.reduce((s,x)=>s+(x[k]||0),0);
   const views=t.rmD+t.zD,lviews=l?l.rmD+l.zD:null,enq=t.rmE+t.zE,lenq=l?l.rmE+l.zE:null;
   const rent=P.kind==="rent",who=rent?"applicants":"buyers";
-  const allViews=tot("rmD")+tot("zD"),allEnq=tot("rmE")+tot("zE"),allView=tot("view"),allOff=tot("off");
+  const allViews=Math.max(1,tot("rmD")+tot("zD")),allEnq=tot("rmE")+tot("zE"),allView=tot("view"),allOff=tot("off");
   $("#dash").innerHTML=`
   <section class="statement"><div class="wrap">
     <span class="tag">${rent?"To let":"For sale"} with Arete &amp; Co</span>
@@ -226,10 +230,10 @@ function render(){
     <div class="meta"><span>${esc(P.area)}</span><span><b>${esc(P.price)}</b></span><span>${P.beds} bedrooms, ${P.baths} bathrooms, ${num(P.sqft)} sq ft</span><span>${dom} days on the market</span></div>
     ${DATA.properties.length>1?`<select id="psel" aria-label="Choose property">${DATA.properties.map((p,i)=>`<option value="${i}" ${i===cur?"selected":""}>${esc(p.address)}</option>`).join("")}</select>`:""}
     <div class="figs">
-      <div><span>Portal views</span><strong>${num(views)}</strong>${chg(views,lviews)}</div>
-      <div><span>Seen in searches</span><strong>${num(t.rmS+t.zS)}</strong>${chg(t.rmS+t.zS,l?l.rmS+l.zS:null)}</div>
-      <div><span>Enquiries</span><strong>${enq}</strong>${chg(enq,lenq)}</div>
-      <div><span>Viewings</span><strong>${t.view}</strong>${chg(t.view,l?l.view:null)}</div>
+      <div><span>Portal views</span><strong>${num(views)}</strong>${C(views,lviews)}</div>
+      <div><span>Seen in searches</span><strong>${num(t.rmS+t.zS)}</strong>${C(t.rmS+t.zS,l?l.rmS+l.zS:null)}</div>
+      <div><span>Enquiries</span><strong>${enq}</strong>${C(enq,lenq)}</div>
+      <div><span>Viewings</span><strong>${t.view}</strong>${C(t.view,l?l.view:null)}</div>
       <div><span>Offers to date</span><strong>${allOff}</strong><span class="chg n">${t.off?t.off+" this week":"none this week"}</span></div>
     </div>
     ${DATA.sample?'<p class="sample">Preview with sample figures</p>':""}
@@ -239,9 +243,9 @@ function render(){
   </div></nav>
 
   <div class="wrap">
-  <section class="sec" id="week"><div class="sec-h"><h2>Your week</h2><p>Week ending ${dt(t.w)}</p></div>
+  <section class="sec" id="week"><div class="sec-h"><h2>Your week</h2><p>${t.from?dt(t.from)+" to "+dt(t.w):"Week ending "+dt(t.w)}</p></div>
     <div class="grid2">
-      <div class="panel"><h3>Audience over ${W.length} weeks</h3>
+      <div class="panel"><h3>Audience over ${W.length} ${W.some(x=>x.days&&x.days!==7)?"periods (shown per week)":"weeks"}</h3>
         <div class="legend"><span><i style="background:var(--bur-ink)"></i>Rightmove views</span><span><i style="background:var(--sand)"></i>Zoopla views</span><span><i style="border-top:2px dotted var(--muted);height:0"></i>Enquiries</span></div>
         <div class="fig"><svg id="trend" role="img" aria-label="Weekly portal views and enquiries"></svg></div></div>
       <div class="letter"><h3 style="font-size:24px;margin-bottom:12px">A note from ${esc(first)}</h3>${P.brief.map(p=>`<p>${esc(p)}</p>`).join("")}<p class="sig">${esc(B.name)}, ${esc(B.title)}</p></div>
@@ -250,27 +254,27 @@ function render(){
 
   <section class="sec" id="marketing"><div class="sec-h"><h2>How your home is being found</h2><p>From first view to offer, and everything working beyond the portals.</p></div>
     <div class="grid2">
-      <div class="panel"><h3>Since launch</h3>
+      <div class="panel"><h3>${esc(P.funnelLabel||"Since launch")}</h3>
         <div class="funnel">${[["Portal views",allViews],["Enquiries",allEnq],["Viewings",allView],["Offers",allOff]].map(([k,v])=>`<div class="frow"><span>${k}</span><div class="bar"><i style="width:${Math.max(1.5,v/allViews*100)}%"></i></div><b>${num(v)}</b></div>`).join("")}</div>
         <p class="small" style="margin:16px 0 0">${allViews?(allEnq/allViews*100).toFixed(1):0}% of viewers enquired, and ${allEnq?Math.round(allView/allEnq*100):0}% of enquiries became viewings.</p>
-        <h3 style="margin-top:26px">By portal this week</h3>
+        <h3 style="margin-top:26px">By portal, latest ${td&&td!==7?"period":"week"}</h3>
         <div class="scroll"><table><thead><tr><th></th><th class="n">Searches</th><th class="n">Views</th><th class="n">Enquiries</th></tr></thead><tbody>
           <tr><td>Rightmove</td><td class="n">${num(t.rmS)}</td><td class="n">${num(t.rmD)}</td><td class="n">${t.rmE}</td></tr>
           <tr><td>Zoopla</td><td class="n">${num(t.zS)}</td><td class="n">${num(t.zD)}</td><td class="n">${t.zE}</td></tr>
-          <tr><td>areteandco.com</td><td class="n"></td><td class="n">${num(t.web)}</td><td class="n"></td></tr>
+          <tr><td>areteandco.com</td><td class="n"></td><td class="n">${opt(t.web)}</td><td class="n"></td></tr>
         </tbody></table></div></div>
       <div><h3 style="font-size:24px;margin-bottom:6px">Beyond the portals</h3>
         <table class="stack"><thead><tr><th>Activity</th><th>Result</th></tr></thead><tbody>${P.marketing.map(([a,r])=>`<tr><td>${esc(a)}</td><td class="muted">${esc(r)}</td></tr>`).join("")}</tbody></table></div>
     </div>
   </section>
 
-  <section class="sec" id="feedback"><div class="sec-h"><h2>What ${who} are saying</h2><p>Themes counted across all viewing feedback. ${esc(P.valueView)}</p></div>
-    <div class="panel themes">${[["What they love",P.themesPos,"var(--bur-ink)"],["What gives them pause",P.themesNeg,"var(--sand)"]].map(([h,arr,c])=>{const m=Math.max(...arr.map(x=>x[1]));return `<div><h3>${h}</h3>${arr.map(([k,v])=>`<div class="th"><span>${esc(k)}</span><b>${v}</b><div class="bar"><i style="width:${v/m*100}%;background:${c}"></i></div></div>`).join("")}</div>`}).join("")}</div>
+  <section class="sec" id="feedback"><div class="sec-h"><h2>What ${who} are saying</h2><p>${[...P.themesPos,...P.themesNeg].some(x=>x[1]!=null)?"Themes counted across all viewing feedback. ":""}${esc(P.valueView)}</p></div>
+    <div class="panel themes">${[["What they love",P.themesPos,"var(--bur-ink)"],["What gives them pause",P.themesNeg,"var(--sand)"]].filter(x=>x[1].length).map(([h,arr,c])=>{const m=Math.max(1,...arr.map(x=>x[1]||0));return `<div><h3>${h}</h3>${arr.map(([k,v])=>v==null?`<div class="th"><span>${esc(k)}</span></div>`:`<div class="th"><span>${esc(k)}</span><b>${v}</b><div class="bar"><i style="width:${v/m*100}%;background:${c}"></i></div></div>`).join("")}</div>`}).join("")||'<p class="small">Feedback themes will appear here as viewings take place.</p>'}</div>
   </section>
 
   <section class="sec" id="viewings"><div class="sec-h"><h2>Viewings and offers</h2><p>Viewers are shown by initials only.</p></div>
     <div class="grid2">
-      <div><table class="stack"><thead><tr><th>Date</th><th>Viewer</th><th>Interest</th><th>Feedback</th></tr></thead><tbody>${P.viewings.map(([d,i,s,f])=>`<tr><td style="white-space:nowrap">${dshort(d)}</td><td>${esc(i)}</td><td><span class="pill ${esc(s)}">${esc(s)}</span></td><td>${esc(f)}</td></tr>`).join("")}</tbody></table></div>
+      <div><table class="stack"><thead><tr><th>Date</th><th>Viewer</th><th>Interest</th><th>Feedback</th></tr></thead><tbody>${P.viewings.map(([d,i,s,f])=>`<tr><td style="white-space:nowrap">${dshort(d)}</td><td>${esc(i)}</td><td><span class="pill ${esc(s)}">${esc(s)}</span></td><td>${esc(f)}</td></tr>`).join("")||'<tr><td colspan="4" class="muted">No viewings recorded yet.</td></tr>'}</tbody></table></div>
       <div class="panel"><h3>Offers received</h3>${P.offers.length?`<table class="stack"><thead><tr><th>Date</th><th class="n">Amount</th><th>Position</th><th>Outcome</th></tr></thead><tbody>${P.offers.map(([d,a,p,s])=>`<tr><td style="white-space:nowrap">${dshort(d)}</td><td class="n">${esc(a)}</td><td>${esc(p)}</td><td class="muted">${esc(s)}</td></tr>`).join("")}</tbody></table>`:'<p class="small">No offers yet. We will present every offer to you in writing.</p>'}</div>
     </div>
   </section>
@@ -287,7 +291,7 @@ function render(){
   </section>
 
   <section class="sec" id="reports"><div class="sec-h"><h2>Your weekly reports</h2><p>The full Friday report, as emailed to you.</p></div>
-    <div class="reports">${P.reports.map(r=>`<a href="#reports" data-r="${esc(r)}"><b>${dt(r)}</b><span class="small">Weekly marketing report</span></a>`).join("")}</div>
+    <div class="reports">${P.reports.map(r=>`<a href="#reports" data-r="${esc(r)}"><b>${dt(r)}</b><span class="small">Weekly marketing report</span></a>`).join("")||'<p class="small">Your first Friday report will appear here.</p>'}</div>
   </section>
 
   <section class="sec"><div class="grid2" style="align-items:center">
@@ -309,7 +313,7 @@ function checklist(P){
 
 function drawTrend(){
   const s=$("#trend"); if(!s) return;
-  const W=DATA.properties[cur].weeks;
+  const W=DATA.properties[cur].weeks.map(x=>{if(!x.days||x.days===7)return x;const f=7/x.days,y={...x};["rmD","zD","rmE","zE"].forEach(k=>y[k]=Math.round((x[k]||0)*f));return y;});
   const draw=()=>{
     const w=s.clientWidth,h=s.clientHeight; if(!w) return;
     const narrow=w<520,L=narrow?34:44,R=narrow?20:28,T=12,B=30,iw=w-L-R,ih=h-T-B;
