@@ -1,0 +1,537 @@
+{
+ "attention": [
+  {
+   "hi": 1,
+   "note": 1,
+   "t": "Please confirm you’ve read the new Members T&Cs",
+   "s": "They apply to new instructions from 1 January",
+   "a": "Read and confirm",
+   "go": "notices"
+  },
+  {
+   "hi": 1,
+   "t": "No feedback after Friday’s viewing · Mount Street, Mayfair",
+   "s": "The vendor’s Friday report goes out without it in 4 days",
+   "a": "Chase buyer",
+   "done": "Feedback request drafted for your approval"
+  },
+  {
+   "hi": 1,
+   "t": "Grosvenor Hill letting · 62 days, no offers",
+   "s": "Views down 40% in a fortnight. Consider a price review with the landlord",
+   "a": "Review listing",
+   "done": "Price review note drafted for the landlord"
+  },
+  {
+   "hi": 0,
+   "t": "Three buyers not contacted in over 14 days",
+   "s": "Daniel has drafted check-in messages for each",
+   "a": "Review drafts",
+   "done": "Opened three draft check-ins"
+  },
+  {
+   "hi": 0,
+   "t": "New contact awaiting your source confirmation",
+   "s": "Confirm Member- or Arete-sourced before it locks",
+   "a": "Confirm",
+   "done": "Source confirmed and timestamped"
+  },
+  {
+   "hi": 0,
+   "t": "Two Rex contacts missing an email address",
+   "s": "They can’t receive listing alerts until added",
+   "a": "Add details",
+   "done": "Contacts flagged for update"
+  }
+ ],
+ "today": [
+  {
+   "w": "10:00",
+   "t": "Viewing · Mount Street, Mayfair",
+   "s": "With J. Hussain · 2-bed, asking £3.25m"
+  },
+  {
+   "w": "12:30",
+   "t": "Valuation · Phillimore Terrace, W8",
+   "s": "Pitch pack ready in Toolkit"
+  },
+  {
+   "w": "DUE",
+   "t": "Four client follow-ups",
+   "s": "Two after viewings, one after a pitch, one buyer check-in"
+  },
+  {
+   "w": "FRI",
+   "t": "Friday reports · 2 of 3 ready",
+   "s": "Send from your own email by 1pm"
+  }
+ ],
+ "engine": [
+  {
+   "k": "Stale listing · 104 days",
+   "t": "Upper Brook Street, Mayfair",
+   "s": "3-bed lateral, reduced twice. Owner approach letter drafted.",
+   "a": "Accept"
+  },
+  {
+   "k": "Probate signal",
+   "t": "Cheyne Walk, Chelsea",
+   "s": "Grant issued last month. Executors’ solicitor identified.",
+   "a": "Accept"
+  },
+  {
+   "k": "New buyer · matches 4 of your listings",
+   "t": "Buyer, £4–6m, Knightsbridge or Belgravia",
+   "s": "Qualified on WhatsApp overnight. Cash, ready to view this week.",
+   "a": "Send shortlist"
+  }
+ ],
+ "deals": [
+  [
+   "Hans Crescent, Knightsbridge",
+   "Sale",
+   "Exchanged",
+   "Member",
+   64000
+  ],
+  [
+   "Mount Street, Mayfair",
+   "Sale",
+   "Under offer",
+   "Arete",
+   48750
+  ],
+  [
+   "Chelsea Waterfront, SW10",
+   "Sale",
+   "Under offer",
+   "Member",
+   31500
+  ],
+  [
+   "Phillimore Terrace, W8",
+   "Sale",
+   "Valuation",
+   "Arete",
+   24000
+  ],
+  [
+   "Beaufort Street, SW3",
+   "Letting",
+   "Agreed",
+   "Member",
+   9100
+  ],
+  [
+   "Clarges Street, Mayfair",
+   "Letting",
+   "Marketing",
+   "Arete",
+   6450
+  ],
+  [
+   "Grosvenor Hill, Mayfair",
+   "Letting",
+   "Marketing",
+   "Member",
+   2600
+  ]
+ ],
+ "stock": [
+  {
+   "t": "Mount Street, Mayfair",
+   "d": "2-bed apartment · sale",
+   "p": "£3,250,000",
+   "days": 41,
+   "v": 1284,
+   "e": 6,
+   "vw": 3,
+   "st": "Under offer",
+   "priv": 0,
+   "mine": 1
+  },
+  {
+   "t": "Chelsea Waterfront, SW10",
+   "d": "3-bed apartment · sale",
+   "p": "£2,100,000",
+   "days": 28,
+   "v": 962,
+   "e": 4,
+   "vw": 2,
+   "st": "Under offer",
+   "priv": 0,
+   "mine": 1
+  },
+  {
+   "t": "Grosvenor Hill, Mayfair",
+   "d": "1-bed apartment · letting",
+   "p": "£1,150 pw",
+   "days": 62,
+   "v": 318,
+   "e": 1,
+   "vw": 0,
+   "st": "Needs review",
+   "priv": 0,
+   "mine": 1,
+   "flag": 1
+  },
+  {
+   "t": "Knightsbridge lateral",
+   "d": "4-bed lateral · sale",
+   "p": "£7,500,000",
+   "days": 19,
+   "v": null,
+   "e": 2,
+   "vw": 1,
+   "st": "Quietly marketing",
+   "priv": 1,
+   "mine": 1
+  },
+  {
+   "t": "Clarges Street, Mayfair",
+   "d": "3-bed lateral · letting",
+   "p": "£2,400 pw",
+   "days": 6,
+   "v": null,
+   "e": 3,
+   "vw": 2,
+   "st": "New this week",
+   "priv": 1,
+   "mine": 0
+  },
+  {
+   "t": "Lowndes Square, Belgravia",
+   "d": "2-bed apartment · letting",
+   "p": "£1,650 pw",
+   "days": 12,
+   "v": 744,
+   "e": 5,
+   "vw": 3,
+   "st": "Viewings booked",
+   "priv": 0,
+   "mine": 0
+  },
+  {
+   "t": "Holland Park house",
+   "d": "5-bed house · sale",
+   "p": "£11,950,000",
+   "days": 33,
+   "v": null,
+   "e": 1,
+   "vw": 1,
+   "st": "Quietly marketing",
+   "priv": 1,
+   "mine": 0
+  },
+  {
+   "t": "Marylebone High Street, W1",
+   "d": "2-bed apartment · sale",
+   "p": "£1,850,000",
+   "days": 54,
+   "v": 688,
+   "e": 2,
+   "vw": 1,
+   "st": "Marketing",
+   "priv": 0,
+   "mine": 0
+  }
+ ],
+ "clients": [
+  {
+   "n": "J. Hussain",
+   "w": "Buying · 2-bed, Knightsbridge or Mayfair",
+   "s": "Member",
+   "f": "14 Oct 2026",
+   "l": "Today"
+  },
+  {
+   "n": "M. Al-Rashid",
+   "w": "Selling · Chelsea Waterfront, SW10",
+   "s": "Member",
+   "f": "2 Sep 2026",
+   "l": "Yesterday"
+  },
+  {
+   "n": "Executors, Phillimore Terrace",
+   "w": "Selling · W8",
+   "s": "Arete",
+   "f": "26 Nov 2026",
+   "l": "3 Dec"
+  },
+  {
+   "n": "C. Lambert",
+   "w": "Renting · Belgravia, up to £1,800 pw",
+   "s": "Arete",
+   "f": "19 Nov 2026",
+   "l": "28 Nov"
+  },
+  {
+   "n": "R. Okafor",
+   "w": "Buying · £4–6m, Knightsbridge or Belgravia",
+   "s": "Arete",
+   "f": "7 Dec 2026",
+   "l": "7 Dec"
+  },
+  {
+   "n": "H. Voss",
+   "w": "Letting a property · Grosvenor Hill",
+   "s": "Member",
+   "f": "4 Oct 2026",
+   "l": "2 Dec"
+  },
+  {
+   "n": "A. Demetriou",
+   "w": "Buying · Holland Park house",
+   "s": "Member",
+   "f": "11 Aug 2026",
+   "l": "16 Nov"
+  },
+  {
+   "n": "New contact (WhatsApp)",
+   "w": "Buying · Marylebone, £2m",
+   "s": "Review",
+   "f": "7 Dec 2026",
+   "l": "7 Dec"
+  }
+ ],
+ "reports": [
+  {
+   "t": "Mount Street, Mayfair",
+   "to": "Vendor",
+   "st": "ready"
+  },
+  {
+   "t": "Chelsea Waterfront, SW10",
+   "to": "Vendor",
+   "st": "ready"
+  },
+  {
+   "t": "Grosvenor Hill, Mayfair",
+   "to": "Landlord",
+   "st": "draft",
+   "why": "Waiting for Friday’s viewing feedback"
+  }
+ ],
+ "notices": [
+  {
+   "id": 1,
+   "k": "Terms",
+   "d": "7 Dec 2026",
+   "t": "New Members T&Cs from 1 January",
+   "b": "Updated Members T&Cs apply to all new instructions from 1 January 2027. Your splits are unchanged; the main changes cover client source records and post-termination fees. Please read them and confirm.",
+   "link": "Read the new T&Cs",
+   "ack": 1,
+   "read": 0
+  },
+  {
+   "id": 2,
+   "k": "Systems",
+   "d": "5 Dec 2026",
+   "t": "New OneDrive folder for all Arete documents",
+   "b": "All templates, client terms and marketing files now live in the shared Arete & Co OneDrive folder. Please stop using older copies saved locally or in email.",
+   "link": "Open the OneDrive folder",
+   "ack": 1,
+   "read": 0
+  },
+  {
+   "id": 3,
+   "k": "Systems",
+   "d": "3 Dec 2026",
+   "t": "Friday reports now go out every week",
+   "b": "Every listing live on the portals gets an Arete-branded report to the vendor or landlord by 1pm each Friday, sent from your own email. Drafts appear under Friday reports.",
+   "link": "",
+   "ack": 0,
+   "read": 0
+  },
+  {
+   "id": 4,
+   "k": "News",
+   "d": "2 Dec 2026",
+   "t": "Clarges Street joins the Private Collection",
+   "b": "A three-bedroom lateral on Clarges Street, Mayfair, is now available to members’ clients off-market. Match your buyers from the Stock page.",
+   "link": "View in stock",
+   "ack": 0,
+   "read": 1
+  },
+  {
+   "id": 5,
+   "k": "News",
+   "d": "1 Dec 2026",
+   "t": "Members’ drinks · Thursday 17 December",
+   "b": "An evening for members at the Mayfair office from 6.30pm. Partners welcome.",
+   "link": "Reply",
+   "ack": 0,
+   "read": 1
+  }
+ ],
+ "counts": {
+  "Member": 38,
+  "Arete": 14,
+  "Review": 1
+ },
+ "sample": true,
+ "year": 2026,
+ "office": "ae@areteandco.com",
+ "member": {
+  "name": "Demo Member",
+  "first": "Demo",
+  "initials": "DM",
+  "tier": "Founding Member · demo",
+  "splits": {
+   "member": 0.8,
+   "arete": 0.5
+  }
+ },
+ "earn": {
+  "paid": 48200,
+  "invoiced": 9600
+ },
+ "membership": {
+  "status": "Active",
+  "note": "Fee begins on qualifying terms"
+ },
+ "summary": "Three new opportunities from the deal engine, two viewings and four follow-ups today.",
+ "payments": [
+  {
+   "t": "Invoice 0142 · Lowndes Square letting",
+   "amt": 9600,
+   "st": "Due 18 Dec",
+   "paid": 0
+  },
+  {
+   "t": "Invoice 0137 · Eaton Place sale",
+   "amt": 32000,
+   "st": "Paid 21 Nov",
+   "paid": 1
+  },
+  {
+   "t": "Invoice 0129 · Pont Street letting",
+   "amt": 16200,
+   "st": "Paid 30 Oct",
+   "paid": 1
+  }
+ ],
+ "daniel": {
+  "Which buyers match Mount Street?": "Three of your buyers match Mount Street: J. Hussain (viewed today), R. Okafor (£4–6m, would need persuading on size) and A. Demetriou. Shall I draft a note to the two who haven’t viewed?",
+  "Draft a follow-up after today’s viewing": "Draft: “Thank you for viewing Mount Street this morning. I’d value your thoughts on the apartment, and I’m happy to arrange a second visit or share the floorplan and service charge details.” Send it yourself when you’re happy with it.",
+  "What’s my commission this quarter?": "Projected share on your live deals is £121,080. Hans Crescent has exchanged, so £51,200 of that should be invoiced on completion.",
+  "Which listings need a price review?": "Grosvenor Hill: 62 days on the market, one enquiry and no viewings this week, with views down about 40% in a fortnight. I can draft a note to the landlord with comparable lettings."
+ },
+ "danielHello": "Good morning. You have six things needing attention, including the new T&Cs to confirm, and two viewings today. What can I help with?",
+ "links": {},
+ "nudges": [
+  {
+   "id": "n1",
+   "g": "Marketing",
+   "k": "Instagram",
+   "t": "Post: Mount Street is under offer",
+   "why": "Under-offer posts show momentum and bring in sellers. Post on @areteproperty with @areteandco as collaborator.",
+   "how": "copy",
+   "img": "Exterior at dusk, or the reception room with the windows lit",
+   "draft": "Under offer on Mount Street, Mayfair.\n\nA two-bedroom apartment moments from Mount Street Gardens, agreed within six weeks of launch.\n\nThinking of selling in Mayfair this season? We would be glad to advise.\n\n#Mayfair #MountStreet #PrimeCentralLondon #AreteAndCo"
+  },
+  {
+   "id": "n2",
+   "g": "Marketing",
+   "k": "LinkedIn",
+   "t": "Post: what buyers are asking for in Mayfair",
+   "why": "One short, personal post a day keeps you front of mind with owners and introducers.",
+   "how": "copy",
+   "draft": "Three viewings this week, and the same question came up each time: how quickly can the building's management respond?\n\nIn prime Mayfair, buyers are weighing the quality of a building's management almost as heavily as the apartment itself. A well-run block with a responsive porter is now a selling point worth putting in the first line of the particulars.\n\nIf you own in W1 and want a candid view of how your building is perceived, I'm always happy to talk."
+  },
+  {
+   "id": "n3",
+   "g": "Marketing",
+   "k": "Mailout",
+   "t": "New to the market: Lowndes Square, Belgravia",
+   "why": "Send to matched applicants in Rex, or as a Mailchimp campaign to the Belgravia renters list. Road name only, never the number.",
+   "how": "copy",
+   "draft": "Subject: New to the market · Lowndes Square, Belgravia\n\nA two-bedroom apartment on Lowndes Square has just come to the market to let at £1,650 per week.\n\nBright, quiet and moments from Sloane Street, it is available from January and is offered furnished.\n\nViewings begin this week. Reply to this email and I will arrange a time that suits you."
+  },
+  {
+   "id": "n4",
+   "g": "Outreach",
+   "k": "Outreach email",
+   "t": "Reconnect with A. Demetriou",
+   "why": "No contact for 22 days. Looking for a Holland Park house, and a new one has just come to the Private Collection.",
+   "how": "email",
+   "to": "",
+   "subj": "A house in Holland Park you may like",
+   "draft": "Dear Andreas,\n\nI hope you are well. A five-bedroom house in Holland Park has just come to us privately, before it reaches the open market, and it fits much of what you described when we last spoke.\n\nWould you like me to send you the details, or arrange a quiet viewing later this week?\n\nKind regards,"
+  },
+  {
+   "id": "n5",
+   "g": "Outreach",
+   "k": "Chaser",
+   "t": "No reply: C. Lambert, Lowndes Square viewing",
+   "why": "You emailed on 28 Nov and haven't heard back. A short, light second note works best.",
+   "how": "email",
+   "to": "",
+   "subj": "Re: Lowndes Square",
+   "draft": "Dear Claire,\n\nJust a short note to follow up on Lowndes Square. Viewings start this week and I would be happy to hold a time for you before it is more widely seen.\n\nShall I suggest Thursday or Friday?\n\nKind regards,"
+  },
+  {
+   "id": "n6",
+   "g": "Outreach",
+   "k": "Chaser",
+   "t": "No reply: executors' solicitor, Phillimore Terrace",
+   "why": "Valuation sent on 3 Dec with no response. Keep it brief and helpful.",
+   "how": "email",
+   "to": "",
+   "subj": "Re: Phillimore Terrace valuation",
+   "draft": "Dear Mr Hale,\n\nI wanted to make sure our valuation of Phillimore Terrace reached you safely. If it would help the executors, I am happy to walk through the figures on a short call, or to answer any questions in writing.\n\nKind regards,"
+  },
+  {
+   "id": "n7",
+   "g": "Prospecting",
+   "k": "Touting letter",
+   "t": "Letter to the owner: Upper Brook Street",
+   "why": "On the market 104 days and reduced twice. Print on Arete letterhead and hand-sign.",
+   "how": "letter",
+   "draft": "Dear Owner,\n\nI noticed that your apartment on Upper Brook Street has been on the market for some time, and I wanted to write personally.\n\nArete & Co works with a small number of private buyers looking in Mayfair, several of whom are not searching the portals. A fresh approach, with a smaller and more considered audience, often achieves what a long listing cannot.\n\nIf you would welcome a confidential conversation about your options, with no obligation, I would be pleased to hear from you.\n\nYours sincerely,"
+  },
+  {
+   "id": "n8",
+   "g": "Prospecting",
+   "k": "Past client",
+   "t": "Two years since M. Al-Rashid bought in Chelsea Waterfront",
+   "why": "An anniversary is a natural reason to offer an updated valuation, and often leads to a sale or a letting.",
+   "how": "email",
+   "to": "",
+   "subj": "Two years at Chelsea Waterfront",
+   "draft": "Dear Mohammed,\n\nIt is two years this month since you completed at Chelsea Waterfront, and I hope the apartment has served you well.\n\nIf it would be useful, I would be glad to prepare an updated view of its value, for sale or for letting, at no cost.\n\nKind regards,"
+  },
+  {
+   "id": "n9",
+   "g": "Prospecting",
+   "k": "Introducer",
+   "t": "Thank Sophie for the Beaufort Street referral",
+   "why": "The letting you agreed came from his introduction. A quick thank-you keeps referrals coming.",
+   "how": "email",
+   "to": "",
+   "subj": "Thank you",
+   "draft": "Dear Sophie,\n\nA quick note to thank you for introducing us on Beaufort Street. The letting is now agreed, and your referral fee will follow on completion.\n\nI hope we can return the favour soon.\n\nWith thanks,"
+  },
+  {
+   "id": "n10",
+   "g": "Prospecting",
+   "k": "Google review",
+   "t": "Ask the Hans Crescent buyer for a review",
+   "why": "They exchanged last week and were delighted. Reviews help win the next instruction.",
+   "how": "email",
+   "to": "",
+   "subj": "A small favour",
+   "draft": "Dear James,\n\nIt was a pleasure to help you secure Hans Crescent. If you have a moment, a short Google review of your experience with Arete & Co would mean a great deal to us.\n\nThank you again, and congratulations.\n\nKind regards,"
+  },
+  {
+   "id": "n11",
+   "g": "Marketing",
+   "k": "WhatsApp",
+   "t": "Share Lowndes Square with the PCL Community",
+   "why": "Agents in the group often have tenants waiting. Share the client link, never the house number.",
+   "how": "copy",
+   "draft": "New to let · Lowndes Square, Belgravia · 2 bed · £1,650 pw · available January · furnished. Happy to share fees on a tenant introduction. Details on request."
+  }
+ ],
+ "streak": 4
+}
