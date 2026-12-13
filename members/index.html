@@ -381,15 +381,15 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clear
 
 function renderDesk(){
  const fees=D.deals.reduce((a,d)=>a+d[4],0),share=D.deals.reduce((a,d)=>a+d[4]*splitFor(d[3]),0);
- $('kFees').textContent=fmt(fees);$('kDeals').textContent=D.deals.length+' live deals';$('kShare').textContent=fmt(Math.round(share));
+ const nod=!D.deals.length;$('kFees').textContent=nod?'—':fmt(fees);$('kDeals').textContent=nod?'Appears once linked to Rex':D.deals.length+' live deals';$('kShare').textContent=nod?'—':fmt(Math.round(share));
  $('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
  const h=new Date().getHours();$('h-desk').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', '+D.member.first;
  $('deskSummary').textContent=D.summary||'';
  const n=D.attention.length;$('attnCount').textContent=n?n+(n>1?' items':' item'):'All clear';$('badgeAttn').textContent=n||'';$('badgeAttn').style.display=n?'':'none';
  $('attnList').innerHTML=n?D.attention.map((a,i)=>`<li><span class="dot ${a.hi?'':'low'}" aria-hidden="true"></span><div class="t"><span>${esc(a.t)}</span><small>${esc(a.s)}</small></div><button class="btn small" onclick="doAttn(${i})">${esc(a.a)}</button></li>`).join(''):'<li class="empty">Nothing needs you right now.</li>';
- $('todayList').innerHTML=D.today.map(x=>`<li><span class="when num">${x.w}</span><div class="t"><span>${esc(x.t)}</span><small>${esc(x.s)}</small></div></li>`).join('');
+ $('todayList').innerHTML=D.today.length?D.today.map(x=>`<li><span class="when num">${x.w}</span><div class="t"><span>${esc(x.t)}</span><small>${esc(x.s)}</small></div></li>`).join(''):'<li class="empty">Your diary will appear here once linked.</li>';
  $('engineList').innerHTML=D.engine.length?D.engine.map((x,i)=>`<article class="card lead"><span class="eyebrow">${esc(x.k)}</span><h3>${esc(x.t)}</h3><p class="muted" style="font-size:16px">${esc(x.s)}</p><div class="acts"><button class="btn small primary" onclick="engine(${i},1)">${esc(x.a)}</button><button class="btn small quiet" onclick="engine(${i},0)">Pass to another member</button></div></article>`).join(''):'<p class="empty">You’re up to date. New opportunities arrive each morning.</p>';
- $('myListings').innerHTML=D.stock.filter(s=>s.mine).map(s=>`<tr><td>${esc(s.t)}<small>${esc(s.d)}${s.priv?' · Private Collection':''}</small></td><td>${s.p}</td><td class="r">${s.days}</td><td class="r ${s.v==null?'muted':''}">${s.v==null?'Off-market':s.v.toLocaleString('en-GB')}</td><td class="r">${s.e}</td><td class="r">${s.vw}</td><td>${s.flag?'<span class="tag strong">'+s.st+'</span>':esc(s.st)}</td></tr>`).join('');
+ const _ml=D.stock.filter(s=>s.mine);$('myListings').innerHTML=_ml.length?_ml.map(s=>`<tr><td>${esc(s.t)}<small>${esc(s.d)}${s.priv?' · Private Collection':''}</small></td><td>${s.p}</td><td class="r">${s.days==null?'—':s.days}</td><td class="r ${s.v==null?'muted':''}">${s.v==null?(s.priv?'Off-market':'—'):s.v.toLocaleString('en-GB')}</td><td class="r">${s.e==null?'—':s.e}</td><td class="r">${s.vw==null?'—':s.vw}</td><td>${s.flag?'<span class="tag strong">'+s.st+'</span>':esc(s.st)}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No listings assigned to you yet.</td></tr>';
 }
 let gf='all';
 function nudgeStats(){const n=D.nudges||[],d=n.filter(x=>x.done).length;return {n:n.length,d}}
@@ -434,17 +434,17 @@ function renderClients(){
 }
 function renderEarnings(){
  let f=0,s=0;$('dealRows').innerHTML=D.deals.map(d=>{const sh=Math.round(d[4]*splitFor(d[3]));f+=d[4];s+=sh;return `<tr><td>${esc(d[0])}</td><td>${d[1]}</td><td>${d[2]}</td><td><span class="tag">${d[3]}</span></td><td class="r">${fmt(d[4])}</td><td class="r">${fmt(sh)}</td></tr>`}).join('');
- $('liveTotals').textContent=`Fees ${fmt(f)} · your share ${fmt(s)}`;
+ if(!D.deals.length)$('dealRows').innerHTML='<tr><td colspan="6" class="empty">Your live deals will appear here once the portal is linked to Rex.</td></tr>';$('liveTotals').textContent=D.deals.length?`Fees ${fmt(f)} · your share ${fmt(s)}`:'';
 }
 let sf='all';
 function renderStock(){
  const list=D.stock.filter(s=>sf==='all'||(sf==='public'&&!s.priv)||(sf==='private'&&s.priv)||(sf==='mine'&&s.mine));
- $('stockGrid').innerHTML=list.map(s=>`<article class="card prop"><div class="ph ${s.priv?'private':''}">${s.priv?'PRIVATE COLLECTION':'PHOTOGRAPHY'}</div><div class="b"><span class="eyebrow">${esc(s.st)}${s.mine?' · Yours':''}</span><h3>${esc(s.t)}</h3><span class="muted" style="font-size:16px">${esc(s.d)}</span><span class="num" style="font-size:20px">${s.p}</span><div class="stats num"><span>${s.days} days</span><span>${s.v==null?'Off-market':s.v.toLocaleString('en-GB')+' views'}</span><span>${s.e} enquiries</span></div></div><div class="acts"><button class="btn small primary" onclick="act('Match my clients: ${esc(s.t).replace(/'/g,'')}','Please send me a shortlist of my clients matching ${esc(s.t).replace(/'/g,'')}.','Match request sent')">Match my clients</button><button class="btn small" onclick="copyLink('${esc(s.t).replace(/'/g,'')}')">Copy client link</button></div></article>`).join('');
+ $('stockGrid').innerHTML=list.map(s=>`<article class="card prop"><div class="ph ${s.priv?'private':''}">${s.priv?'PRIVATE COLLECTION':'PHOTOGRAPHY'}</div><div class="b"><span class="eyebrow">${esc(s.st)}${s.mine?' · Yours':''}</span><h3>${esc(s.t)}</h3><span class="muted" style="font-size:16px">${esc(s.d)}</span><span class="num" style="font-size:20px">${s.p}</span><div class="stats num">${s.days==null?'':`<span>${s.days} days</span>`}${s.v==null?(s.priv?'<span>Off-market</span>':''):`<span>${s.v.toLocaleString('en-GB')} views</span>`}${s.e==null?'':`<span>${s.e} enquiries</span>`}</div></div><div class="acts"><button class="btn small primary" onclick="act('Match my clients: ${esc(s.t).replace(/'/g,'')}','Please send me a shortlist of my clients matching ${esc(s.t).replace(/'/g,'')}.','Match request sent')">Match my clients</button><button class="btn small" onclick="copyLink('${esc(s.t).replace(/'/g,'')}')">Copy client link</button></div></article>`).join('');
 }
 function copyLink(t){const s=D.stock.find(x=>x.t===t);if(!s||!s.url){toast('Ask the Arete team for this listing\u2019s client link');return}try{navigator.clipboard.writeText(s.url)}catch(e){}toast('Client link copied · road name only')}
 function renderReports(){
  const pending=D.reports.filter(r=>r.st!=='sent').length;$('badgeRep').textContent=pending||'';$('badgeRep').style.display=pending?'':'none';
- $('reportList').innerHTML=D.reports.map((r,i)=>`<li><span class="dot ${r.st==='sent'?'low':''}" aria-hidden="true"></span><div class="t"><span>${esc(r.t)}</span><small>To the ${r.to.toLowerCase()} · ${r.st==='sent'?'Sent':r.st==='ready'?'Ready to send':esc(r.why)}</small></div>${r.st==='sent'?'<span class="tag">Sent</span>':`<button class="btn small" onclick="toast('Your report draft is in your email drafts')">Where is it?</button><button class="btn small ${r.st==='ready'?'primary':''}" ${r.st==='ready'?'':'disabled style="opacity:.45;cursor:not-allowed"'} onclick="sendRep(${i})">Send from my email</button>`}</li>`).join('');
+ $('reportList').innerHTML=D.reports.length?D.reports.map((r,i)=>`<li><span class="dot ${r.st==='sent'?'low':''}" aria-hidden="true"></span><div class="t"><span>${esc(r.t)}</span><small>To the ${r.to.toLowerCase()} · ${r.st==='sent'?'Sent':r.st==='ready'?'Ready to send':esc(r.why)}</small></div>${r.st==='sent'?'<span class="tag">Sent</span>':`<button class="btn small" onclick="toast('Your report draft is in your email drafts')">Where is it?</button><button class="btn small ${r.st==='ready'?'primary':''}" ${r.st==='ready'?'':'disabled style="opacity:.45;cursor:not-allowed"'} onclick="sendRep(${i})">Send from my email</button>`}</li>`).join(''):'<li class="empty">Your Friday report drafts will appear here each week.</li>';
 }
 function sendRep(i){const r=D.reports[i];if(r.mailto&&!DEMO){location.href=r.mailto}else toast('Report opened in your email'+(DEMO?' (demo)':''));r.st='sent';renderReports()}
 
@@ -483,12 +483,12 @@ function fill(){
  const m=D.member;DEMO=!!D.sample;$('sampleNote').hidden=!DEMO;
  $('meInit').textContent=m.initials;$('meName').textContent=m.name;$('meTier').textContent=m.tier;
  const pc=x=>Math.round(x*100);
- $('kPaidLbl').textContent='Paid to you · '+D.year;$('kPaid').textContent=fmt(D.earn.paid);$('kPaidSub').textContent=D.earn.invoiced?fmt(D.earn.invoiced)+' invoiced, awaiting payment':'Nothing awaiting payment';
+ $('kPaidLbl').textContent='Paid to you · '+D.year;if(D.earn){$('kPaid').textContent=fmt(D.earn.paid);$('kPaidSub').textContent=D.earn.invoiced?fmt(D.earn.invoiced)+' invoiced, awaiting payment':'Nothing awaiting payment'}else{$('kPaid').textContent='—';$('kPaidSub').textContent='Appears once linked to your statements'}
  $('kMem').textContent=D.membership.status;$('kMemSub').textContent=D.membership.note;
  $('cMemberTxt').textContent='Your '+pc(m.splits.member)+'% split applies';$('cAreteTxt').textContent='Your '+pc(m.splits.arete)+'% split applies';
  $('sMember').textContent=pc(m.splits.member)+' / '+(100-pc(m.splits.member));$('sMemberTxt').textContent='You keep '+pc(m.splits.member)+'% of the fee on clients you bring';
  $('sArete').textContent=pc(m.splits.arete)+' / '+(100-pc(m.splits.arete));$('sAreteTxt').textContent='On clients from the deal engine and website';
- $('sYtd').textContent=fmt(D.earn.paid+D.earn.invoiced);$('sYtdSub').textContent=fmt(D.earn.paid)+' paid · '+fmt(D.earn.invoiced)+' invoiced';
+ if(D.earn){$('sYtd').textContent=fmt(D.earn.paid+D.earn.invoiced);$('sYtdSub').textContent=fmt(D.earn.paid)+' paid · '+fmt(D.earn.invoiced)+' invoiced'}else{$('sYtd').textContent='—';$('sYtdSub').textContent='Appears once linked to your statements'}
  $('payList').innerHTML=(D.payments||[]).map(p=>`<li><span class="t">${esc(p.t)}</span><span>${fmt(p.amt)} · <span style="color:${p.paid?'var(--muted)':'var(--taupe-deep)'}">${esc(p.st)}</span></span></li>`).join('')||'<li class="empty">No payments yet.</li>';
 }
 const ub=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((t.length+3)%4)),c=>c.charCodeAt(0));
