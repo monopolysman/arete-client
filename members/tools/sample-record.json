@@ -533,5 +533,36 @@
    "draft": "New to let · Lowndes Square, Belgravia · 2 bed · £1,650 pw · available January · furnished. Happy to share fees on a tenant introduction. Details on request."
   }
  ],
- "streak": 4
+ "streak": 4,
+ "leaderboard": {
+  "updated": "14 Dec 2026",
+  "month": {"label": "December", "rows": [
+   {"n": "Demo Member", "i": "DM", "b": 64000, "d": 1, "me": 1},
+   {"n": "Priya Nandra", "b": 48750, "d": 1},
+   {"n": "Tom Wexford", "b": 36000, "d": 1},
+   {"n": "Charlotte Ashby", "b": 31500, "d": 1},
+   {"n": "Oliver Lisle", "b": 9100, "d": 1},
+   {"n": "Hannah Cole", "b": 0, "d": 0}
+  ]},
+  "quarter": {"label": "Q4 2026", "rows": [
+   {"n": "Tom Wexford", "b": 148000, "d": 3},
+   {"n": "Demo Member", "i": "DM", "b": 121080, "d": 3, "me": 1},
+   {"n": "Charlotte Ashby", "b": 109500, "d": 2},
+   {"n": "Priya Nandra", "b": 86250, "d": 2},
+   {"n": "Oliver Lisle", "b": 64000, "d": 2},
+   {"n": "Sofia Marchetti", "b": 41600, "d": 1},
+   {"n": "Hannah Cole", "b": 32000, "d": 1},
+   {"n": "James Ferrers", "b": 18500, "d": 1}
+  ]},
+  "year": {"label": "2026", "rows": [
+   {"n": "Charlotte Ashby", "b": 412500, "d": 9},
+   {"n": "Tom Wexford", "b": 356000, "d": 8},
+   {"n": "Demo Member", "i": "DM", "b": 298600, "d": 7, "me": 1},
+   {"n": "Priya Nandra", "b": 241750, "d": 6},
+   {"n": "Oliver Lisle", "b": 187400, "d": 5},
+   {"n": "Hannah Cole", "b": 142900, "d": 4},
+   {"n": "James Ferrers", "b": 96300, "d": 3},
+   {"n": "Sofia Marchetti", "b": 58200, "d": 2}
+  ]}
+ }
 }
