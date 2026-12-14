@@ -23,7 +23,14 @@ member{name, first, initials, tier, splits{member, arete}} · year · earn{paid,
 membership{status, note} · summary · attention[] · today[] · engine[] · deals[[property, type, stage,
 Member|Arete, fee]] · stock[] (url = client link, road name only) · clients[] · counts{Member, Arete, Review} ·
 reports[] · payments[] · notices[] (ack: 1 = member must confirm) · links{terms, fees, onedrive} ·
-daniel{question: answer} · danielHello
+daniel{question: answer} · danielHello · leaderboard
+
+## Leaderboard
+`leaderboard{updated, month, quarter, year}`. Each period is `{label, rows[]}` and each row is
+`{n: name, i: initials (optional), b: billings in £, d: deals, me: 1 on the member's own row}`.
+Billings are the gross fees invoiced by Arete & Co for deals the member ran. The portal sorts and ranks
+the rows itself (equal billings share a place). Every member's record carries the same table, with `me`
+set on their own row only. A record without `leaderboard` shows "appears once billings are linked".
 
 Member actions (register a client, accept a deal engine opportunity, confirm a notice, etc.) open an
 email to ae@areteandco.com from the member's own mailbox, so every action has a dated record.

@@ -149,6 +149,18 @@ dialog form{padding:32px;display:flex;flex-direction:column;gap:16px}
  #login .brand{padding:40px 28px}
  .msg{max-width:92%}
 }
+.league td{vertical-align:middle}
+.league .rk{width:56px;font-size:20px;color:var(--taupe-deep)}
+.league tr.top .rk{color:var(--turq-deep);font-weight:500}
+.league tr.me td{background:var(--taupe-light)}
+.league tr.me td:first-child{box-shadow:inset 3px 0 0 var(--turq)}
+.league .barcell{width:34%;min-width:140px}
+.league .bar{height:6px;background:var(--taupe-light);position:relative}
+.league tr.me .bar{background:#fff}
+.league .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--burg)}
+.league tr.me .bar i{background:var(--turq-deep)}
+.league .av{width:32px;height:32px;font-size:13px;margin-right:12px}
+.league .who{display:flex;align-items:center}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
@@ -187,6 +199,7 @@ dialog form{padding:32px;display:flex;flex-direction:column;gap:16px}
    <li><button class="nav" data-view="notices">Noticeboard <span class="badge" id="badgeNote"></span></button></li>
    <li><button class="nav" data-view="clients">Clients &amp; source register</button></li>
    <li><button class="nav" data-view="earnings">Pipeline &amp; earnings</button></li>
+   <li><button class="nav" data-view="league">Leaderboard</button></li>
    <li><button class="nav" data-view="stock">Stock &amp; Private Collection</button></li>
    <li><button class="nav" data-view="reports">Friday reports <span class="badge" id="badgeRep"></span></button></li>
    <li><button class="nav" data-view="toolkit">Toolkit</button></li>
@@ -306,6 +319,23 @@ dialog form{padding:32px;display:flex;flex-direction:column;gap:16px}
     <ul class="rows num" id="payList"></ul>
     <p class="muted" style="font-size:15px">Questions about a payment? <a href="mailto:ae@areteandco.com?subject=Payment%20query">Email the Arete team</a>.</p>
    </section>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section class="view" id="v-league" aria-labelledby="h-league">
+   <div class="head">
+    <div><span class="eyebrow">Leaderboard</span><h1 id="h-league">Billings across the members</h1><p class="muted">Fees billed by each member, from Arete &amp; Co's invoices. Updated every week; <span id="lgUpdated"></span></p></div>
+   </div>
+   <div class="filters" role="group" aria-label="Leaderboard period" id="leagueFilters">
+    <button class="btn small" data-f="month" aria-pressed="false">This month</button><button class="btn small" data-f="quarter" aria-pressed="false">This quarter</button><button class="btn small" data-f="year" aria-pressed="true">This year</button>
+   </div>
+   <div class="kpis">
+    <div><span class="eyebrow">Your position</span><span class="v num" id="lgRank"></span><small id="lgRankSub"></small></div>
+    <div><span class="eyebrow">Your billings</span><span class="v num" id="lgMine"></span><small id="lgMineSub"></small></div>
+    <div><span class="eyebrow" id="lgGapLbl">To the next place</span><span class="v num" id="lgGap"></span><small id="lgGapSub"></small></div>
+    <div><span class="eyebrow">All members</span><span class="v num" id="lgTotal"></span><small id="lgTotalSub"></small></div>
+   </div>
+   <div class="scroll"><table class="league" style="min-width:720px"><thead><tr><th>#</th><th>Member</th><th class="r">Deals</th><th class="r">Billings</th><th><span style="position:absolute;left:-9999px">Share of the leader</span></th></tr></thead><tbody class="num" id="leagueRows"></tbody></table></div>
   </section>
 
   <!-- STOCK -->
@@ -436,6 +466,25 @@ function renderEarnings(){
  let f=0,s=0;$('dealRows').innerHTML=D.deals.map(d=>{const sh=Math.round(d[4]*splitFor(d[3]));f+=d[4];s+=sh;return `<tr><td>${esc(d[0])}</td><td>${d[1]}</td><td>${d[2]}</td><td><span class="tag">${d[3]}</span></td><td class="r">${fmt(d[4])}</td><td class="r">${fmt(sh)}</td></tr>`}).join('');
  if(!D.deals.length)$('dealRows').innerHTML='<tr><td colspan="6" class="empty">Your live deals will appear here once the portal is linked to Rex.</td></tr>';$('liveTotals').textContent=D.deals.length?`Fees ${fmt(f)} · your share ${fmt(s)}`:'';
 }
+let lf='year';
+const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+function renderLeague(){
+ const L=D.leaderboard,P=L&&L[lf];
+ $('lgUpdated').textContent=L&&L.updated?'last updated '+L.updated+'.':'the first figures appear once billings are linked.';
+ const blank=(t)=>{['lgRank','lgMine','lgGap','lgTotal'].forEach(id=>$(id).textContent='—');['lgRankSub','lgMineSub','lgGapSub','lgTotalSub'].forEach(id=>$(id).textContent='');$('leagueRows').innerHTML=`<tr><td colspan="5" class="empty">${t}</td></tr>`};
+ if(!P||!P.rows||!P.rows.length){blank(L?'No billings recorded for this period yet.':'The leaderboard appears here once billings are linked to the portal.');return}
+ const rows=P.rows.slice().sort((a,b)=>b.b-a.b);let r=0,prev=null;rows.forEach((x,i)=>{if(x.b!==prev){r=i+1;prev=x.b}x.r=r});
+ const max=rows[0].b||1,tot=rows.reduce((a,x)=>a+x.b,0),deals=rows.reduce((a,x)=>a+(x.d||0),0),me=rows.find(x=>x.me),per=P.label||'';
+ $('lgTotal').textContent=fmt(tot);$('lgTotalSub').textContent=deals+' deals · '+rows.length+' members'+(per?' · '+per:'');
+ if(me){
+  $('lgRank').textContent=ord(me.r);$('lgRankSub').textContent='of '+rows.length+' members'+(per?' · '+per:'');
+  $('lgMine').textContent=fmt(me.b);$('lgMineSub').textContent=(me.d||0)+(me.d===1?' deal':' deals')+(tot?' · '+Math.round(me.b/tot*100)+'% of all billings':'');
+  const ahead=rows.filter(x=>x.b>me.b);
+  if(!ahead.length){$('lgGapLbl').textContent='Lead over second';const nx=rows.find(x=>x!==me&&x.b<=me.b);$('lgGap').textContent=nx?fmt(me.b-nx.b):'—';$('lgGapSub').textContent=nx?'You’re top. Well done.':''}
+  else{const nx=ahead[ahead.length-1];$('lgGapLbl').textContent='To the next place';$('lgGap').textContent=fmt(nx.b-me.b);$('lgGapSub').textContent='To move up to '+ord(nx.r)}
+ }else{['lgRank','lgMine','lgGap'].forEach(id=>$(id).textContent='—');$('lgRankSub').textContent='No billings yet this period';$('lgMineSub').textContent='';$('lgGapSub').textContent=''}
+ $('leagueRows').innerHTML=rows.map(x=>`<tr class="${x.me?'me':''} ${x.r<=3?'top':''}"><td class="rk">${x.r}</td><td><span class="who"><span class="avatar av" aria-hidden="true">${esc(x.i||x.n.split(/\s+/).map(w=>w[0]).join('').slice(0,2))}</span><span>${esc(x.n)}${x.me?' <span class="tag strong">You</span>':''}</span></span></td><td class="r">${x.d==null?'—':x.d}</td><td class="r">${fmt(x.b)}</td><td class="barcell"><div class="bar" aria-hidden="true"><i style="width:${Math.max(2,Math.round(x.b/max*100))}%"></i></div></td></tr>`).join('');
+}
 let sf='all';
 function renderStock(){
  const list=D.stock.filter(s=>sf==='all'||(sf==='public'&&!s.priv)||(sf==='private'&&s.priv)||(sf==='mine'&&s.mine));
@@ -474,7 +523,7 @@ $('regSave').addEventListener('click',e=>{if(!$('rName').value.trim()){e.prevent
 document.querySelectorAll('button.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-link]');if(!a)return;e.preventDefault();const u=D&&D.links&&D.links[a.dataset.link];if(u)window.open(u,'_blank','noopener');else toast('Ask the Arete team for this document')});
 function bindFilter(id,set,render){document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset.f);render()}))}
-bindFilter('nudgeFilters',f=>gf=f,renderNudges);bindFilter('noteFilters',f=>nf=f,renderNotices);bindFilter('clientFilters',f=>cf=f,renderClients);bindFilter('stockFilters',f=>sf=f,renderStock);
+bindFilter('nudgeFilters',f=>gf=f,renderNudges);bindFilter('noteFilters',f=>nf=f,renderNotices);bindFilter('clientFilters',f=>cf=f,renderClients);bindFilter('stockFilters',f=>sf=f,renderStock);bindFilter('leagueFilters',f=>lf=f,renderLeague);
 $('clientSearch').addEventListener('input',renderClients);
 function initDaniel(){replies=D.daniel||{};$('msgs').innerHTML='';$('chips').innerHTML=Object.keys(replies).map(q=>`<button class="btn small" type="button">${esc(q)}</button>`).join('');
 $('chips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>ask(b.textContent)));say('d',D.danielHello||'Daniel is being set up and will be ready here soon. For now, message the Arete team on WhatsApp.')}
@@ -511,7 +560,7 @@ async function unlock(email,pw){
 }
 let idleT;function armIdle(){clearTimeout(idleT);idleT=setTimeout(signOut,30*60*1000)}
 ["click","keydown","scroll","touchstart"].forEach(ev=>addEventListener(ev,()=>{if(D)armIdle()},{passive:true}));
-function enter(data){D=data;cf='all';sf='all';nf='all';fill();$('login').style.display='none';$('app').classList.add('on');renderDesk();renderClients();renderEarnings();renderStock();renderReports();renderNotices();renderNudges();initDaniel();armIdle();const v=(location.hash||'').slice(1);go(document.getElementById('v-'+v)?v:'desk')}
+function enter(data){D=data;cf='all';sf='all';nf='all';fill();$('login').style.display='none';$('app').classList.add('on');renderDesk();renderClients();renderEarnings();renderLeague();renderStock();renderReports();renderNotices();renderNudges();initDaniel();armIdle();const v=(location.hash||'').slice(1);go(document.getElementById('v-'+v)?v:'desk')}
 function signOut(){D=null;clearTimeout(idleT);$('app').classList.remove('on');$('login').style.display='';$('pw').value='';history.replaceState(null,'','#')}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();
  const em=$('loginEmail').value.trim().toLowerCase(),pw=$('pw').value.trim(),btn=$('signin');
